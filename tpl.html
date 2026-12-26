@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Điểm danh dã ngoại 10 Anh 1</title>
 <meta name="claude:search" content="Trang điểm danh trên điện thoại cho chuyến dã ngoại lớp 10 Anh 1 (26–27/12/2026). Chọn chặng lên xe, ở lại đêm hoặc về, rồi chạm vào từng người để đánh dấu có mặt. Có ô tìm tên, lọc người chưa có mặt và đếm số người đã có mặt. Giao diện nền kem, xanh lá, thẻ bo tròn.">
@@ -114,14 +115,14 @@ $('q').addEventListener('input',function(){st.q=this.value;render()});
 $('tg').onclick=function(){st.only=!st.only;this.className='tg'+(st.only?' on':'');render()};
 try{var lc=JSON.parse(localStorage.getItem('dd_c')||'{}');C=lc}catch(e){}
 render();
-var tm=setTimeout(function(){if(!ready){$('warn').style.display='block'}},10000);
+var tm=setTimeout(function(){if(!ready&&window.claude){$('warn').style.display='block'}},10000);
 if(window.claude&&claude.use){claude.use('db').then(function(d){
 if(!d){return}db=d;
 d.collection('checks').onSnapshot(function(snap){ready=true;clearTimeout(tm);$('warn').style.display='none';
 var n={};snap.docs.forEach(function(x){n[x.id]=x.data()});C=n;
 var ae=document.activeElement;render();
 },function(){$('warn').style.display='block'})}).catch(function(){$('warn').style.display='block'})}
-else{$('warn').style.display='block'}
+else{$('warn').style.display='block';$('warn').textContent='Tick được lưu trên trình duyệt của điện thoại này, không đồng bộ sang máy khác.'}
 })();
 </script>
 </body>
