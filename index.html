@@ -30,7 +30,7 @@ h1{margin:2px 0 8px;font-size:19px}
 .chips button.on{background:var(--g);border-color:var(--g);color:#fff}
 .row2{display:flex;gap:8px;margin-top:4px}
 input[type=search]{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:16px inherit;background:#fff}
-.tg{border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 12px;font:600 13px inherit;color:var(--ink)}
+.tg.sv{border-color:var(--g);color:var(--g)}.tg.sv.on{background:var(--gl);border-color:var(--g);color:var(--g)}.sep{font-size:12.5px;font-weight:700;color:var(--mut);margin:12px 2px 0;text-transform:uppercase;letter-spacing:.04em}.sep.r{color:var(--r)}.tg{border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 12px;font:600 13px inherit;color:var(--ink)}
 .tg.on{background:#fdecea;border-color:var(--r);color:var(--r)}
 #list{padding:6px 12px 90px}
 .item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:7px 0;min-height:64px;cursor:pointer;user-select:none}
@@ -59,7 +59,7 @@ footer{position:fixed;left:0;right:0;bottom:0;background:#1d2420;color:#fff;font
 <div class="warn" id="warn">Chưa kết nối được nơi lưu: tick chỉ tạm thời trên máy này, tải lại trang sẽ mất.</div>
 <div class="ctl">
 <div class="lbl" id="lbl"></div><div class="chips" id="chips"></div>
-<div class="row2"><input type="search" id="q" placeholder="Tìm tên, tên con, số điện thoại" autocomplete="off"><button class="tg" id="tg">Chưa có mặt</button></div>
+<div class="row2"><input type="search" id="q" placeholder="Tìm tên, tên con, số điện thoại" autocomplete="off"><button class="tg" id="tg">Chưa có mặt</button><button class="tg sv" id="sv">Vắng lên đầu</button></div>
 </div>
 <div id="list"></div>
 <footer><span id="ft"></span><span>Danh sách xuất 26/12 08:57</span></footer>
@@ -68,7 +68,7 @@ footer{position:fixed;left:0;right:0;bottom:0;background:#1d2420;color:#fff;font
 (function(){
 var P=JSON.parse(document.getElementById('data').textContent);
 var STAGES=[{k:'up',t:'Lên xe',g:['Xe trưa T7','Xe 16–17h T7','Tự túc']},{k:'sleep',t:'Ở lại đêm',g:['Ở lại']},{k:'back',t:'Về',g:['Xe tối T7','Xe đoàn CN','Tự túc']}];
-var st={stage:'up',grp:{up:'Xe trưa T7',sleep:'Ở lại',back:'Xe đoàn CN'},only:false,q:''};
+var st={stage:'up',grp:{up:'Xe trưa T7',sleep:'Ở lại',back:'Xe đoàn CN'},only:false,sort:false,q:''};
 try{var s=JSON.parse(localStorage.getItem('dd_ui')||'{}');if(s.stage)st.stage=s.stage;if(s.grp)st.grp=s.grp}catch(e){}
 var C={};var db=null,ready=false;
 function $(i){return document.getElementById(i)}
@@ -100,7 +100,10 @@ var S=STAGES.find(function(x){return x.k===st.stage}),g=S.g.length>1?st.grp[S.k]
 var q=vi(st.q).trim(),L=$('list');L.innerHTML='';
 var m=members(S.k,g).filter(function(p){if(st.only&&on(p,S.k))return false;return !q||vi(p.name+' '+p.family+' '+p.phone).indexOf(q)>=0});
 if(!m.length){L.innerHTML='<div class="empty">'+(st.only?'Đã có mặt đủ.':'Không có ai khớp.')+'</div>';return}
-m.forEach(function(p){
+if(st.sort&&!st.only){var ab=m.filter(function(p){return !on(p,S.k)}),pr=m.filter(function(p){return on(p,S.k)});m=ab.concat(pr);var na=ab.length}
+m.forEach(function(p,ix){
+if(st.sort&&!st.only){if(ix===0&&na){var h=document.createElement('div');h.className='sep r';h.textContent='Chưa có mặt ('+na+')';L.appendChild(h)}
+if(ix===na&&m.length>na){var h2=document.createElement('div');h2.className='sep';h2.textContent='Đã có mặt ('+(m.length-na)+')';L.appendChild(h2)}}
 var d=document.createElement('div');d.className='item'+(on(p,S.k)?' ok':'');d.dataset.id=p.id;
 var b=document.createElement('div');b.className='box';b.textContent=on(p,S.k)?'✓':'';
 var t=document.createElement('div');var n=document.createElement('div');n.className='nm';n.textContent=p.name;
@@ -117,6 +120,7 @@ if(db){db.doc('checks/'+p.id).set(nx).catch(function(){$('warn').style.display='
 else{try{localStorage.setItem('dd_c',JSON.stringify(C))}catch(e){}}
 }
 $('q').addEventListener('input',function(){st.q=this.value;render()});
+$('sv').onclick=function(){st.sort=!st.sort;this.className='tg sv'+(st.sort?' on':'');render()};
 $('tg').onclick=function(){st.only=!st.only;this.className='tg'+(st.only?' on':'');render()};
 try{var lc=JSON.parse(localStorage.getItem('dd_c')||'{}');C=lc}catch(e){}
 render();
