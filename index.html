@@ -45,6 +45,17 @@ input[type=search]{flex:1;min-width:0;border:1px solid var(--line);border-radius
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
 .warn{background:#fdecea;color:var(--r);font-size:13px;padding:8px 12px;display:none}
 footer{position:fixed;left:0;right:0;bottom:0;background:#1d2420;color:#fff;font-size:13px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-between}
+html{overflow-x:hidden}.item.no{opacity:.6;background:#efece4}.item.no .nm{text-decoration:line-through}.item.no .box{border-color:#c9c3b4;color:#8a8577}
+.nb{flex:none;border:1px solid var(--line);background:#fff;color:var(--mut);border-radius:10px;padding:8px 9px;font:600 12px inherit}.nb.rm{color:var(--r);border-color:#f0c9c6}
+.tel{margin-left:auto}.item .nb{margin-left:0}
+.badge.ex{background:#fff3d6;color:#8a5a00}
+.addb{display:block;width:calc(100% - 24px);margin:6px 12px 0;border:1.5px dashed var(--g);background:transparent;color:var(--g);border-radius:12px;padding:11px;font:700 14px inherit}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 10px;font-size:18px}.sheet label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px}
+.sheet input,.sheet select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:16px inherit;background:#fff}
+.sheet .bt{display:flex;gap:8px;margin-top:14px}.sheet .bt button{flex:1;border-radius:12px;padding:12px;font:700 15px inherit;border:1px solid var(--line);background:#fff}.sheet .bt .ok{background:var(--g);border-color:var(--g);color:#fff}
+#f_err{color:var(--r);font-size:13px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -61,77 +72,109 @@ footer{position:fixed;left:0;right:0;bottom:0;background:#1d2420;color:#fff;font
 <div class="lbl" id="lbl"></div><div class="chips" id="chips"></div>
 <div class="row2"><input type="search" id="q" placeholder="Tìm tên, tên con, số điện thoại" autocomplete="off"><button class="tg" id="tg">Chưa có mặt</button><button class="tg sv" id="sv">Vắng lên đầu</button></div>
 </div>
+<button class="addb" id="add">+ Thêm người tham gia</button>
 <div id="list"></div>
+<div id="modal"><div class="sheet"><h2>Thêm người tham gia</h2><label>Họ tên</label><input id="f_name" autocomplete="off"><label>Vai trò</label><select id="f_role"></select><label>Con (gia đình), nếu có</label><input id="f_fam" autocomplete="off"><label>Chuyến lên</label><select id="f_up"></select><label>Ở lại đêm 26/12</label><select id="f_sleep"></select><label>Chuyến về</label><select id="f_back"></select><div id="f_err"></div><div class="bt"><button id="f_cancel">Hủy</button><button class="ok" id="f_ok">Thêm</button></div></div></div>
 <footer><span id="ft"></span><span>Danh sách xuất 26/12 08:57</span></footer>
 <script type="application/json" id="data">[{"id": "512995a8b4", "name": "Cao Bùi Khánh An", "role": "Học sinh", "family": "Cao Bùi Khánh An", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "ab08e453e1", "name": "Đặng Ngọc Anh", "role": "Học sinh", "family": "Đặng Ngọc Anh", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "2ee005d744", "name": "Đặng Hoàng Việt Hà", "role": "Người lớn", "family": "Đặng Ngọc Anh", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "51ec39fe85", "name": "Bùi Thị Phương Hoa", "role": "Người lớn", "family": "Đặng Ngọc Anh", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "bbd6a92123", "name": "Giang Minh Anh", "role": "Học sinh", "family": "Giang Minh Anh", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "b927f3649c", "name": "Phan Mỹ Hạnh", "role": "Người lớn", "family": "Giang Minh Anh", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "0340b0b6db", "name": "Nguyễn Mỹ Anh", "role": "Học sinh", "family": "Nguyễn Mỹ Anh", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "c769b672f8", "name": "Đào Gia Bảo", "role": "Học sinh", "family": "Đào Gia Bảo", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "6421dc8d47", "name": "Nguyễn Phương Thảo", "role": "Người lớn", "family": "Đào Gia Bảo", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "13f4a46fb5", "name": "Đào Bảo Châu", "role": "Trẻ 10–15 tuổi", "family": "Đào Gia Bảo", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "d3c3dddb9c", "name": "Trần Minh Châu", "role": "Học sinh", "family": "Trần Minh Châu", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "770d933efd", "name": "Trần Thanh Hải", "role": "Người lớn", "family": "Trần Minh Châu", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "165d2f63df", "name": "Lê Thị Bảo Thư", "role": "Người lớn", "family": "Trần Minh Châu", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "2518136b05", "name": "Lê Nguyễn Linh Chi", "role": "Học sinh", "family": "Lê Nguyễn Linh Chi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "40a0e7dd4f", "name": "Nguyễn Lê Mai Chi", "role": "Học sinh", "family": "Nguyễn Lê Mai Chi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "a8dde1c952", "name": "Nguyễn Hà Hải", "role": "Người lớn", "family": "Nguyễn Lê Mai Chi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "56af0db21a", "name": "Lê Thuận", "role": "Người lớn", "family": "Nguyễn Lê Mai Chi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "c5b3605d92", "name": "Trần Diệp Chi", "role": "Học sinh", "family": "Trần Diệp Chi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "6aa6619f89", "name": "Trần Xuân Bắc", "role": "Người lớn", "family": "Trần Diệp Chi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "555ba13eb7", "name": "Trần Thị Thanh Huyền", "role": "Người lớn", "family": "Trần Diệp Chi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "4933a3024f", "name": "Trần Xuân Bách", "role": "Trẻ 10–15 tuổi", "family": "Trần Diệp Chi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "b5fd3a4bcf", "name": "Nguyễn Bích Diệp", "role": "Học sinh", "family": "Nguyễn Bích Diệp", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "1fec93fd6f", "name": "Nguyễn Minh Dũng", "role": "Học sinh", "family": "Nguyễn Minh Dũng", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "42b36be9a3", "name": "Nguyễn Thái Dương", "role": "Học sinh", "family": "Nguyễn Thái Dương", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "12dffbb73c", "name": "Lê Thị Thu Hoà", "role": "Người lớn", "family": "Nguyễn Thái Dương", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "d278bc694a", "name": "Hoàng Trường Giang", "role": "Học sinh", "family": "Hoàng Trường Giang", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "ad819ab64d", "name": "Hoàng Minh Tuấn", "role": "Người lớn", "family": "Hoàng Trường Giang", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "fc9d95e6ef", "name": "Phạm Vân Quỳnh", "role": "Người lớn", "family": "Hoàng Trường Giang", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "abd7d4f3ce", "name": "Em trai Hoàng Tuấn Khang", "role": "Dưới 10 tuổi", "family": "Hoàng Trường Giang", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "46db5caa7d", "name": "Nguyễn Cát Bảo Giang", "role": "Học sinh", "family": "Nguyễn Cát Bảo Giang", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "8cf286f918", "name": "Nguyễn Đức Tài", "role": "Người lớn", "family": "Nguyễn Cát Bảo Giang", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "5d55a20229", "name": "Trần Ngọc Châu Giang", "role": "Học sinh", "family": "Trần Ngọc Châu Giang", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "98faa395a5", "name": "Ngô Thùy Linh", "role": "Người lớn", "family": "Trần Ngọc Châu Giang", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "10d5c2b3e4", "name": "Trần Ngọc Khoa Đăng em trai", "role": "Dưới 10 tuổi", "family": "Trần Ngọc Châu Giang", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Tự túc"}, {"id": "6a12defdfe", "name": "Quách Đình Khánh", "role": "Học sinh", "family": "Quách Đình Khánh", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "9c9d1b9429", "name": "Trịnh Vinh Bảo Khánh", "role": "Học sinh", "family": "Trịnh Vinh Bảo Khánh", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "0a03b33a77", "name": "Đỗ Vũ Đăng Khoa", "role": "Học sinh", "family": "Đỗ Vũ Đăng Khoa", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "339b45fdd0", "name": "Vũ Tuyết Nhung", "role": "Người lớn", "family": "Đỗ Vũ Đăng Khoa", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "e2b3a30d51", "name": "Nguyễn Nhã Khuê", "role": "Học sinh", "family": "Nguyễn Nhã Khuê", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "1dc2e53e95", "name": "Đinh Phương Lan", "role": "Học sinh", "family": "Đinh Phương Lan", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "6478ee310e", "name": "Trí Quỳnh Anh", "role": "Người lớn", "family": "Đinh Phương Lan", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "091d6c2d83", "name": "Em gái Lan", "role": "Trẻ 10–15 tuổi", "family": "Đinh Phương Lan", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "9f2f0c4416", "name": "Trần Vũ Lâm", "role": "Học sinh", "family": "Trần Vũ Lâm", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "fec49fc562", "name": "Hoàng Phương Linh", "role": "Học sinh", "family": "Hoàng Phương Linh", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "a7bbb9c545", "name": "Nguyễn Đăng Minh", "role": "Học sinh", "family": "Nguyễn Đăng Minh", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "4894f03f1b", "name": "Nguyễn Văn Niên", "role": "Người lớn", "family": "Nguyễn Đăng Minh", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "6b062163ef", "name": "Nguyễn Thị Thìn", "role": "Người lớn", "family": "Nguyễn Đăng Minh", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "f505e276d4", "name": "Phạm Nguyễn Tuệ Minh", "role": "Học sinh", "family": "Phạm Nguyễn Tuệ Minh", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "452cc8a272", "name": "Phạm Đình Hiệp", "role": "Người lớn", "family": "Phạm Nguyễn Tuệ Minh", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "7d8128b8c6", "name": "Phạm Doãn Hương My", "role": "Học sinh", "family": "Phạm Doãn Hương My", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "25360e1b01", "name": "Phạm Minh Tuấn", "role": "Người lớn", "family": "Phạm Doãn Hương My", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "74c7c74da8", "name": "Phạm Hà My", "role": "Học sinh", "family": "Phạm Hà My", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "99cc6562db", "name": "Phạm Khánh Ngọc", "role": "Học sinh", "family": "Phạm Khánh Ngọc", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "a8f14f1540", "name": "Phạm Thị Lan Hương", "role": "Người lớn", "family": "Phạm Khánh Ngọc", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "8fd9364a7e", "name": "Vũ Lam Ngọc", "role": "Học sinh", "family": "Vũ Lam Ngọc", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "6ff462749b", "name": "Trịnh Thu Trang", "role": "Người lớn", "family": "Vũ Lam Ngọc", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "b143c3e266", "name": "Nguyễn Kim An Nhi", "role": "Học sinh", "family": "Nguyễn Kim An Nhi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "da020b598a", "name": "Đỗ Khánh Ly", "role": "Người lớn", "family": "Nguyễn Kim An Nhi", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "9418d3a1ab", "name": "Đinh Quang Phúc", "role": "Học sinh", "family": "Đinh Quang Phúc", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "e4ca923586", "name": "Đinh Thế Kiên", "role": "Người lớn", "family": "Đinh Quang Phúc", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "88ab6d2c04", "name": "Nguyễn Hải Thùy Linh", "role": "Người lớn", "family": "Đinh Quang Phúc", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "d5356c947b", "name": "Trần Hằng Phương", "role": "Học sinh", "family": "Trần Hằng Phương", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "1983a96626", "name": "Nguyễn Tiến Sơn", "role": "Học sinh", "family": "Nguyễn Tiến Sơn", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "36f274d983", "name": "Nguyễn Thị Hương", "role": "Người lớn", "family": "Nguyễn Tiến Sơn", "phone": "", "up": "Xe trưa T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "36dfca31c5", "name": "Phạm Anh Tuấn", "role": "Học sinh", "family": "Phạm Anh Tuấn", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "37c2fd26e6", "name": "Lê Minh Uyên", "role": "Học sinh", "family": "Lê Minh Uyên", "phone": "", "up": "Xe trưa T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "7bae824fe8", "name": "Lê Thị Hạnh", "role": "Người lớn", "family": "Nguyễn Minh Dũng", "phone": "", "up": "Xe 16–17h T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "72b471c132", "name": "Đỗ Gia Hân", "role": "Học sinh", "family": "Đỗ Gia Hân", "phone": "", "up": "Xe 16–17h T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "8f0a70a0ab", "name": "Dương Thị Lan", "role": "Người lớn", "family": "Đỗ Gia Hân", "phone": "", "up": "Xe 16–17h T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "c5ae640d20", "name": "Quách Đình Hoằng", "role": "Người lớn", "family": "Quách Đình Khánh", "phone": "", "up": "Xe 16–17h T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "d743135fea", "name": "Trịnh Phương Mạnh", "role": "Người lớn", "family": "Trịnh Vinh Bảo Khánh", "phone": "", "up": "Xe 16–17h T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "498508c920", "name": "Phạm Thị Thảo", "role": "Người lớn", "family": "Trịnh Vinh Bảo Khánh", "phone": "", "up": "Xe 16–17h T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "aa28745f85", "name": "Trịnh Khánh Chi", "role": "Trẻ 10–15 tuổi", "family": "Trịnh Vinh Bảo Khánh", "phone": "", "up": "Xe 16–17h T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "d9ebb2930f", "name": "Nguyễn Mạnh Thắng", "role": "Người lớn", "family": "Nguyễn Nhã Khuê", "phone": "", "up": "Xe 16–17h T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "c355669215", "name": "Mai Khánh Linh", "role": "Học sinh", "family": "Mai Khánh Linh", "phone": "", "up": "Xe 16–17h T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "af016ff758", "name": "Nguyễn Bảo Ngọc", "role": "Học sinh", "family": "Nguyễn Bảo Ngọc", "phone": "", "up": "Xe 16–17h T7", "sleep": "Ở lại", "back": "Xe đoàn CN"}, {"id": "712c166deb", "name": "Phạm Gia Điềm", "role": "Người lớn", "family": "Phạm Khánh Ngọc", "phone": "", "up": "Xe 16–17h T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "b3e05c3fc9", "name": "Anh trai Khánh Ngọc", "role": "Người lớn", "family": "Phạm Khánh Ngọc", "phone": "", "up": "Xe 16–17h T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "82d29cc849", "name": "Cô Bùi Ánh Dương", "role": "Thầy cô", "family": "Thầy cô / khách mời", "phone": "", "up": "Xe 16–17h T7", "sleep": "Không", "back": "Xe tối T7"}, {"id": "0dbeccb041", "name": "Trần Quốc Việt bố", "role": "Người lớn", "family": "Trần Ngọc Châu Giang", "phone": "", "up": "Tự túc", "sleep": "Không", "back": "Tự túc"}, {"id": "02121ab937", "name": "Mai Tất Thắng", "role": "Người lớn", "family": "Mai Khánh Linh", "phone": "", "up": "Tự túc", "sleep": "Ở lại", "back": "Tự túc"}, {"id": "ab83e54607", "name": "Phạm Lâm Sơn", "role": "Người lớn", "family": "Phạm Hà My", "phone": "", "up": "Tự túc", "sleep": "Không", "back": "Tự túc"}, {"id": "28f333d4b9", "name": "Nguyễn Hồng Thanh", "role": "Người lớn", "family": "Phạm Hà My", "phone": "", "up": "Tự túc", "sleep": "Không", "back": "Tự túc"}, {"id": "96e13e8f06", "name": "Trần Công Cường", "role": "Người lớn", "family": "Trần Hằng Phương", "phone": "", "up": "Tự túc", "sleep": "Không", "back": "Tự túc"}, {"id": "b12053b75c", "name": "Nguyễn Thị Thu Hằng", "role": "Người lớn", "family": "Trần Hằng Phương", "phone": "", "up": "Tự túc", "sleep": "Không", "back": "Tự túc"}, {"id": "3651a9188c", "name": "Phạm Việt Anh", "role": "Người lớn", "family": "Phạm Anh Tuấn", "phone": "", "up": "Tự túc", "sleep": "Không", "back": "Tự túc"}, {"id": "99867961de", "name": "Trần Thị Thuý Hiên", "role": "Người lớn", "family": "Phạm Anh Tuấn", "phone": "", "up": "Tự túc", "sleep": "Không", "back": "Tự túc"}]</script>
 <script>
 (function(){
-var P=JSON.parse(document.getElementById('data').textContent);
+var BASE=JSON.parse(document.getElementById('data').textContent);
 var STAGES=[{k:'up',t:'Lên xe',g:['Xe trưa T7','Xe 16–17h T7','Tự túc']},{k:'sleep',t:'Ở lại đêm',g:['Ở lại']},{k:'back',t:'Về',g:['Xe tối T7','Xe đoàn CN','Tự túc']}];
 var st={stage:'up',grp:{up:'Xe trưa T7',sleep:'Ở lại',back:'Xe đoàn CN'},only:false,sort:false,q:''};
 try{var s=JSON.parse(localStorage.getItem('dd_ui')||'{}');if(s.stage)st.stage=s.stage;if(s.grp)st.grp=s.grp}catch(e){}
-var C={};var db=null,ready=false;
+var C={},X={},P=BASE.slice(),db=null,ready=false;
 function $(i){return document.getElementById(i)}
 function vi(x){return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
-function inStage(p,k){return k==='sleep'?p.sleep==='Ở lại':p[k]&&p[k]!=='—'}
+function rebuild(){P=BASE.concat(Object.keys(X).map(function(i){return X[i]}))}
+function inStage(p,k){return k==='sleep'?p.sleep==='Ở lại':!!p[k]&&p[k]!=='—'}
 function members(k,g){return P.filter(function(p){return inStage(p,k)&&(k==='sleep'||p[k]===g)})}
-function on(p,k){return !!(C[p.id]&&C[p.id][k])}
-function cnt(k,g){var m=members(k,g);return[m.filter(function(p){return on(p,k)}).length,m.length]}
+function val(p,k){return C[p.id]?C[p.id][k]:undefined}
+function on(p,k){return val(p,k)===true}
+function no(p,k){return val(p,k)==='x'}
+function cnt(k,g){var m=members(k,g).filter(function(p){return !no(p,k)});return[m.filter(function(p){return on(p,k)}).length,m.length]}
 function saveUI(){try{localStorage.setItem('dd_ui',JSON.stringify({stage:st.stage,grp:st.grp}))}catch(e){}}
+function warn(t){$('warn').style.display='block';$('warn').textContent=t}
 function head(){
 var S=STAGES.find(function(x){return x.k===st.stage});
 $('tabs').innerHTML='';
-STAGES.forEach(function(x){var tot=P.filter(function(p){return inStage(p,x.k)}),d=tot.filter(function(p){return on(p,x.k)}).length;
+STAGES.forEach(function(x){var tot=P.filter(function(p){return inStage(p,x.k)&&!no(p,x.k)}),d=tot.filter(function(p){return on(p,x.k)}).length;
 var b=document.createElement('button');b.textContent=x.t+' '+d+'/'+tot.length;if(x.k===st.stage)b.className='on';
 b.onclick=function(){st.stage=x.k;saveUI();render()};$('tabs').appendChild(b)});
 $('chips').innerHTML='';
 $('lbl').textContent=S.g.length>1?(S.k==='up'?'Chọn chuyến đi lên:':'Chọn chuyến về:'):'';
 if(S.g.length>1)S.g.forEach(function(g){var c=cnt(S.k,g);var b=document.createElement('button');b.textContent=g+' · '+c[0]+'/'+c[1];if(st.grp[S.k]===g)b.className='on';
 b.onclick=function(){st.grp[S.k]=g;saveUI();render()};$('chips').appendChild(b)});
-var c=cnt(S.k,S.g.length>1?st.grp[S.k]:S.g[0]);
+var g=S.g.length>1?st.grp[S.k]:S.g[0],c=cnt(S.k,g),nn=members(S.k,g).filter(function(p){return no(p,S.k)}).length;
 $('bar').style.width=(c[1]?100*c[0]/c[1]:0)+'%';
-$('sum').textContent=(S.g.length>1?st.grp[S.k]:S.t)+': '+c[0]+' có mặt, còn '+(c[1]-c[0])+' chưa có mặt';
+$('sum').textContent=(S.g.length>1?g:S.t)+': '+c[0]+' có mặt, còn '+(c[1]-c[0])+' chưa có mặt'+(nn?' · '+nn+' không đi':'');
 $('ft').textContent=c[0]+'/'+c[1]+' có mặt';
 }
-function roleBadge(p){var b=document.createElement('span');b.className='badge'+(p.role==='Học sinh'?' hs':'');b.textContent=p.role;return b}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function sep(L,txt,r){L.appendChild(el('div','sep'+(r?' r':''),txt))}
 function render(){
 head();
 var S=STAGES.find(function(x){return x.k===st.stage}),g=S.g.length>1?st.grp[S.k]:S.g[0];
 var q=vi(st.q).trim(),L=$('list');L.innerHTML='';
-var m=members(S.k,g).filter(function(p){if(st.only&&on(p,S.k))return false;return !q||vi(p.name+' '+p.family+' '+p.phone).indexOf(q)>=0});
-if(!m.length){L.innerHTML='<div class="empty">'+(st.only?'Đã có mặt đủ.':'Không có ai khớp.')+'</div>';return}
-if(st.sort&&!st.only){var ab=m.filter(function(p){return !on(p,S.k)}),pr=m.filter(function(p){return on(p,S.k)});m=ab.concat(pr);var na=ab.length}
+var m=members(S.k,g).filter(function(p){if(st.only&&(on(p,S.k)||no(p,S.k)))return false;return !q||vi(p.name+' '+p.family+' '+p.phone).indexOf(q)>=0});
+if(!m.length){L.appendChild(el('div','empty',st.only?'Đã có mặt đủ.':'Không có ai khớp.'));return}
+var mode=st.sort&&!st.only,secs=null;
+if(mode){var ab=m.filter(function(p){return !on(p,S.k)&&!no(p,S.k)}),pr=m.filter(function(p){return on(p,S.k)}),nx=m.filter(function(p){return no(p,S.k)});
+m=ab.concat(pr,nx);secs={0:['Chưa có mặt ('+ab.length+')',1]};secs[ab.length]=['Đã có mặt ('+pr.length+')',0];secs[ab.length+pr.length]=['Không đi ('+nx.length+')',0];
+if(!ab.length)delete secs[0];if(!pr.length)delete secs[ab.length];if(!nx.length)delete secs[ab.length+pr.length];
+if(!ab.length&&secs[0]===undefined){}}
 m.forEach(function(p,ix){
-if(st.sort&&!st.only){if(ix===0&&na){var h=document.createElement('div');h.className='sep r';h.textContent='Chưa có mặt ('+na+')';L.appendChild(h)}
-if(ix===na&&m.length>na){var h2=document.createElement('div');h2.className='sep';h2.textContent='Đã có mặt ('+(m.length-na)+')';L.appendChild(h2)}}
-var d=document.createElement('div');d.className='item'+(on(p,S.k)?' ok':'');d.dataset.id=p.id;
-var b=document.createElement('div');b.className='box';b.textContent=on(p,S.k)?'✓':'';
-var t=document.createElement('div');var n=document.createElement('div');n.className='nm';n.textContent=p.name;
-var sb=document.createElement('div');sb.className='sub';sb.appendChild(roleBadge(p));sb.appendChild(document.createTextNode(p.family!==p.name&&p.family!=='Thầy cô / khách mời'?'Con: '+p.family:''));
+if(mode&&secs&&secs[ix]){sep(L,secs[ix][0],secs[ix][1])}
+var isno=no(p,S.k),d=el('div','item'+(on(p,S.k)?' ok':'')+(isno?' no':''));
+var b=el('div','box',on(p,S.k)?'✓':(isno?'✕':''));
+var t=el('div'),n=el('div','nm',p.name),sb=el('div','sub');
+sb.appendChild(el('span','badge'+(p.role==='Học sinh'?' hs':''),p.role));
+if(p.extra)sb.appendChild(el('span','badge ex','Thêm'));
+sb.appendChild(document.createTextNode(isno?'Không đi':(p.family!==p.name&&p.family!=='Thầy cô / khách mời'&&p.family?'Con: '+p.family:'')));
 t.appendChild(n);t.appendChild(sb);d.appendChild(b);d.appendChild(t);
 var ph=(p.phone||'').replace(/[^0-9]/g,'');
-if(ph){var a=document.createElement('a');a.className='tel';a.href='tel:'+ph;a.textContent='Gọi';a.title=p.phone;a.onclick=function(e){e.stopPropagation()};d.appendChild(a)}
-d.onclick=function(){toggle(p,S.k)};L.appendChild(d)})
+if(ph&&!isno){var a=el('a','tel','Gọi');a.href='tel:'+ph;a.onclick=function(e){e.stopPropagation()};d.appendChild(a)}
+var bt=el('button','nb',isno?'Hoàn tác':'Không đi');if(!ph||isno)bt.style.marginLeft='auto';
+bt.onclick=function(e){e.stopPropagation();setv(p,S.k,isno?false:'x')};d.appendChild(bt);
+if(p.extra){var rm=el('button','nb rm','Xóa');rm.onclick=function(e){e.stopPropagation();if(rm.dataset.s){delExtra(p)}else{rm.dataset.s=1;rm.textContent='Bấm lại để xóa';setTimeout(function(){rm.dataset.s='';rm.textContent='Xóa'},3000)}};d.appendChild(rm)}
+d.onclick=function(){if(!isno)setv(p,S.k,!on(p,S.k))};L.appendChild(d)})
 }
-function toggle(p,k){
-var cur=C[p.id]||{up:false,sleep:false,back:false};var nx={up:!!cur.up,sleep:!!cur.sleep,back:!!cur.back,t:Date.now()};nx[k]=!cur[k];C[p.id]=nx;
-render();
-if(db){db.doc('checks/'+p.id).set(nx).catch(function(){$('warn').style.display='block';$('warn').textContent='Không lưu được lần chạm vừa rồi. Kiểm tra mạng rồi thử lại.'})}
+function setv(p,k,v){
+var cur=C[p.id]||{},nx={up:cur.up||false,sleep:cur.sleep||false,back:cur.back||false,t:Date.now()};nx[k]=v;C[p.id]=nx;render();
+if(db){db.doc('checks/'+p.id).set(nx).catch(function(){warn('Không lưu được lần chạm vừa rồi. Kiểm tra mạng rồi thử lại.')})}
 else{try{localStorage.setItem('dd_c',JSON.stringify(C))}catch(e){}}
 }
+function saveExtra(p){X[p.id]=p;rebuild();render();
+if(db){db.doc('extras/'+p.id).set(p).catch(function(){warn('Không lưu được người vừa thêm.')})}else{try{localStorage.setItem('dd_x',JSON.stringify(X))}catch(e){}}}
+function delExtra(p){delete X[p.id];rebuild();render();
+if(db){db.doc('extras/'+p.id).delete().catch(function(){warn('Không xóa được.')})}else{try{localStorage.setItem('dd_x',JSON.stringify(X))}catch(e){}}}
+function sel(id,opts,v){var s=$(id);s.innerHTML='';opts.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];s.appendChild(e)});s.value=v}
+function openAdd(){
+var S=STAGES.find(function(x){return x.k===st.stage}),g=S.g.length>1?st.grp[S.k]:S.g[0];
+$('f_name').value='';$('f_fam').value='';sel('f_role',[['Người lớn','Người lớn'],['Học sinh','Học sinh'],['Trẻ 10–15 tuổi','Trẻ 10–15 tuổi'],['Dưới 10 tuổi','Dưới 10 tuổi'],['Thầy cô','Thầy cô / khách mời']],'Người lớn');
+sel('f_up',[['—','Không'],['Xe trưa T7','Xe trưa T7'],['Xe 16–17h T7','Xe 16–17h T7'],['Tự túc','Tự túc']],S.k==='up'?g:'—');
+sel('f_sleep',[['Không','Không'],['Ở lại','Ở lại']],S.k==='sleep'?'Ở lại':'Không');
+sel('f_back',[['—','Không'],['Xe tối T7','Xe tối T7'],['Xe đoàn CN','Xe đoàn CN'],['Tự túc','Tự túc']],S.k==='back'?g:'—');
+$('modal').style.display='flex';setTimeout(function(){$('f_name').focus()},50)}
+$('add').onclick=openAdd;
+$('f_cancel').onclick=function(){$('modal').style.display='none'};
+$('f_ok').onclick=function(){var n=$('f_name').value.trim();if(!n){$('f_name').focus();return}
+var p={id:'x'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),name:n,role:$('f_role').value,family:$('f_fam').value.trim()||n,phone:'',up:$('f_up').value,sleep:$('f_sleep').value,back:$('f_back').value,extra:true};
+if(p.up==='—'&&p.sleep==='Không'&&p.back==='—'){alert0();return}
+$('modal').style.display='none';saveExtra(p)};
+function alert0(){$('f_err').textContent='Chọn ít nhất một chuyến.'}
 $('q').addEventListener('input',function(){st.q=this.value;render()});
-$('sv').onclick=function(){st.sort=!st.sort;this.className='tg sv'+(st.sort?' on':'');render()};
 $('tg').onclick=function(){st.only=!st.only;this.className='tg'+(st.only?' on':'');render()};
-try{var lc=JSON.parse(localStorage.getItem('dd_c')||'{}');C=lc}catch(e){}
+$('sv').onclick=function(){st.sort=!st.sort;this.className='tg sv'+(st.sort?' on':'');render()};
+try{C=JSON.parse(localStorage.getItem('dd_c')||'{}');X=JSON.parse(localStorage.getItem('dd_x')||'{}');rebuild()}catch(e){}
 render();
-var tm=setTimeout(function(){if(!ready&&window.claude){$('warn').style.display='block'}},10000);
+var tm=setTimeout(function(){if(!ready&&window.claude){warn('Chưa kết nối được nơi lưu: tick chỉ tạm thời trên máy này, tải lại trang sẽ mất.')}},10000);
 if(window.claude&&claude.use){claude.use('db').then(function(d){
-if(!d){return}db=d;
-d.collection('checks').onSnapshot(function(snap){ready=true;clearTimeout(tm);$('warn').style.display='none';
-var n={};snap.docs.forEach(function(x){n[x.id]=x.data()});C=n;
-var ae=document.activeElement;render();
-},function(){$('warn').style.display='block'})}).catch(function(){$('warn').style.display='block'})}
-else{$('warn').style.display='block';$('warn').textContent='Tick được lưu trên trình duyệt của điện thoại này, không đồng bộ sang máy khác.'}
+if(!d){warn('Chưa kết nối được nơi lưu: tick chỉ tạm thời trên máy này, tải lại trang sẽ mất.');return}db=d;
+d.collection('checks').onSnapshot(function(snap){ready=true;clearTimeout(tm);$('warn').style.display='none';var n={};snap.docs.forEach(function(x){n[x.id]=x.data()});C=n;render()},function(){warn('Chưa kết nối được nơi lưu.')});
+d.collection('extras').onSnapshot(function(snap){var n={};snap.docs.forEach(function(x){n[x.id]=x.data()});X=n;rebuild();render()},function(){})
+}).catch(function(){warn('Chưa kết nối được nơi lưu.')})}
+else{warn('Tick được lưu trên trình duyệt của điện thoại này, không đồng bộ sang máy khác.')}
 })();
 </script>
 </body>
